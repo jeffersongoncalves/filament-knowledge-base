@@ -192,7 +192,7 @@ class ArticlesTable
                 ->label(__('filament-knowledge-base::knowledge-base.admin.localization.mark_up_to_date'))
                 ->icon('heroicon-o-check-badge')
                 ->visible(fn (Article $record): bool => static::hasOutdatedTranslation($record))
-                ->form([
+                ->schema([
                     Select::make('locale')
                         ->label(__('filament-knowledge-base::knowledge-base.admin.localization.language'))
                         ->options(fn (Article $record): array => static::outdatedLocaleOptions($record))

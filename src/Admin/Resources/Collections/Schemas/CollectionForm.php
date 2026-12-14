@@ -2,12 +2,12 @@
 
 namespace JeffersonGoncalves\FilamentKnowledgeBase\Admin\Resources\Collections\Schemas;
 
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -159,9 +159,9 @@ class CollectionForm
                             ->required()
                             ->distinct()
                             ->live(),
-                        Placeholder::make('visibility_warning')
+                        TextEntry::make('visibility_warning')
                             ->hiddenLabel()
-                            ->content(fn (Get $get): string => CustomerVisibility::warningFor($get('id')) ?? '')
+                            ->state(fn (Get $get): string => CustomerVisibility::warningFor($get('id')) ?? '')
                             ->visible(fn (Get $get): bool => CustomerVisibility::warningFor($get('id')) !== null),
                     ])
                     ->columns(2)
