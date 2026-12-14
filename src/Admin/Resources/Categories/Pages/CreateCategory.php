@@ -13,5 +13,5 @@ class CreateCategory extends CreateRecord
     protected static string $resource = CategoryResource::class;
 
     // Save and Cancel stay in view while editing a long form.
-    public static bool $formActionsAreSticky = true;
+    public static bool $areFormActionsSticky = true;
 }

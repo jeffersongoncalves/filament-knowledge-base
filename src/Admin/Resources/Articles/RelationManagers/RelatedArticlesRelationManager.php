@@ -44,7 +44,7 @@ class RelatedArticlesRelationManager extends RelationManager
             ->headerActions([
                 Actions\AttachAction::make()
                     ->preloadRecordSelect()
-                    ->form(fn (Actions\AttachAction $action): array => [
+                    ->schema(fn (Actions\AttachAction $action): array => [
                         $action->getRecordSelect(),
                         Forms\Components\TextInput::make('sort_order')
                             ->label(__('filament-knowledge-base::knowledge-base.admin.categories.table.sort_order'))

@@ -205,7 +205,7 @@ it('marks an outdated version up to date through the table action', function () 
 
     Livewire::test(ListArticles::class)
         ->callTableAction('mark_up_to_date', $this->article, ['locale' => 'de'])
-        ->assertHasNoTableActionErrors();
+        ->assertHasNoFormErrors();
 
     expect($this->article->fresh()->translation('de')->isOutdated())->toBeFalse();
 });

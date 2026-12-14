@@ -123,7 +123,7 @@ it('uploads a new asset with a chosen kind and scope', function () {
             'kind' => AssetKind::Image->value,
             'scope' => 'de',
         ])
-        ->assertHasNoTableActionErrors();
+        ->assertHasNoFormErrors();
 
     $asset = ArticleAsset::query()->firstOrFail();
 
@@ -144,7 +144,7 @@ it('removes the file from disk when an asset is deleted', function () {
 
     manager($this->article)
         ->callTableAction('delete', $image)
-        ->assertHasNoTableActionErrors();
+        ->assertHasNoFormErrors();
 
     expect(ArticleAsset::query()->count())->toBe(0);
     Storage::disk('public')->assertMissing($path);

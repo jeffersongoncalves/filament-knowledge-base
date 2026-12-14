@@ -111,7 +111,7 @@ class AssetsRelationManager extends RelationManager
                 Actions\Action::make('upload')
                     ->label(__('filament-knowledge-base::knowledge-base.admin.assets.manager.upload'))
                     ->icon('heroicon-o-arrow-up-tray')
-                    ->form([
+                    ->schema([
                         Forms\Components\FileUpload::make('file')
                             ->label(__('filament-knowledge-base::knowledge-base.admin.assets.manager.file'))
                             ->acceptedFileTypes(ContentAttachments::acceptedFileTypes())

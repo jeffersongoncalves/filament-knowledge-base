@@ -40,7 +40,7 @@ class VersionsRelationManager extends RelationManager
             ->defaultSort('version_number', 'desc')
             ->recordActions([
                 Actions\ViewAction::make()
-                    ->form([
+                    ->schema([
                         Forms\Components\TextInput::make('version_number')
                             ->label(__('filament-knowledge-base::knowledge-base.admin.articles.relation_managers.versions.version_number'))
                             ->disabled(),
