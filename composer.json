@@ -18,8 +18,8 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "filament/filament": "^5.3",
+        "php": "^8.3",
+        "filament/filament": "^6.0",
         "jeffersongoncalves/laravel-knowledge-base": "^2.2",
         "spatie/laravel-package-tools": "^1.14.0"
     },

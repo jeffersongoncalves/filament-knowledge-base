@@ -135,7 +135,7 @@ it('inserts an existing image without uploading it again', function () {
             data: ['existing' => $shared->uuid, 'alt' => 'A fern leaf'],
             arguments: ['editorSelection' => ['type' => 'text', 'anchor' => 1, 'head' => 1]],
         )
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertDispatched('run-rich-editor-commands');
 
     expect(ArticleAsset::count())->toBe(1);
@@ -154,7 +154,7 @@ it('attaches an existing file without uploading it again', function () {
             data: ['existing' => $guide->uuid],
             arguments: ['editorSelection' => ['type' => 'text', 'anchor' => 1, 'head' => 1]],
         )
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertDispatched('run-rich-editor-commands');
 
     expect(ArticleAsset::count())->toBe(1);
@@ -205,7 +205,7 @@ it('tells the asset manager when the editor stores a new image', function () {
             data: ['file' => UploadedFile::fake()->image('fern.jpg'), 'alt' => 'A fern leaf'],
             arguments: ['editorSelection' => ['type' => 'text', 'anchor' => 1, 'head' => 1]],
         )
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertDispatched(ContentAttachments::ASSETS_CHANGED_EVENT);
 
     expect(ArticleAsset::count())->toBe(1);
@@ -279,6 +279,6 @@ it('inserts the chosen image when Insert is clicked, without reopening the dialo
         )
         ->set('mountedActions.0.data.existing', $shared->uuid)
         ->callMountedAction()
-        ->assertHasNoActionErrors()
+        ->assertHasNoFormErrors()
         ->assertSet('mountedActions', []);
 });
